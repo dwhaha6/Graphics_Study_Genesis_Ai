@@ -1,0 +1,78 @@
+
+![제주 맵 전경](./이미지/2026-12-02/jejumap_전경.png)
+- 이전에 만든 제주 맵이 도로·건물 형상과 배치 같은 **조건(condition)**을 주면, 그 조건을 지키면서 실사 주행 영상을 그리는 생성 모델 조사
+
+# 1. NeuralsRener
+
+![NeuralSRender 제주 파이프라인](./이미지/2026-12-02/NeuralSRender_Jeju_pipeline.png)
+- 깃허브: https://github.com/WHU-USI3DV/NeuralSRender
+- 논문: https://arxiv.org/pdf/2610.29200
+
+## 1. 입력: scene 정보 5종과 프롬프트(텍스트) 설명
+
+![G-buffer 개념](./이미지/2026-12-02/NSR_1a_Gbuffer개념_위키.jpg)
+
+- Jeju map에서 픽셀마다 아래 5개 정보를 뽑음
+
+|G-buffer|어떤 정보를 담나?|쉬운 예|
+|---|---|---|
+|**Depth**|카메라에서 각 부분까지의 거리|앞에 있는 차와 뒤에 있는 건물의 거리 차이|
+|**Normal**|표면이 어느 방향을 향하는지|바닥은 위를 향하고, 벽은 옆을 향함|
+|**Base color**|표면의 기본 색|도로는 회색, 벽은 흰색|
+|**Metallic**|표면의 금속성|금속 차체와 일반 벽의 차이|
+|**Roughness**|표면의 거친 정도|거친 도로와 매끈한 유리의 차이|
+
+- 추가로 프롬프트 설명도 input으로 같이 들어감
+```
+“맑은 오후의 좁은 주택가를 주행하는 영상”
+```
+
+## 2. G-buffer를 VAE로 각각 압축
+
+![VAE 압축](./이미지/2026-12-02/NSR_2a_VAE압축_제주.jpg)
+
+- G-buffer의 5종류 영상을 그대로 생성 모델에 넣지 않고 영상 VAE 인코더를 사용해 각 종류 영상들을 latent representation으로 바꿈
+- 논문에서 VAE 자체는 새로 학습시키지 않고 고정된 상태로 사용
+
+```
+깊이 영상   → VAE → 깊이 잠재 표현
+법선 영상   → VAE → 법선 잠재 표현
+기본 색 영상 → VAE → 기본 색 잠재 표현
+금속성 영상 → VAE → 금속성 잠재 표현
+거칠기 영상 → VAE → 거칠기 잠재 표현
+```
+
+## 3. G-buffer와 생성 중인 영상을 합침
+
+- NeuralSRender는 처음부터 완성된 영상을 가져오는 게 아니라, **잡음이 섞인 영상 latent value**에서 출발해 점차 결과 영상을 만듦
+- 즉 생성모델에게 “지금 만들고 있는 영상은 이 상태이고, 목표 장면의 깊이·표면 방향·색·재질은 이렇다.” 고 넘겨주는 것
+
+## 4. Projector가 정보를 통합
+- G-buffer와 영상 latent를 받아서 Wan2.2(생성 모델)가 처리할 수 있는 형태로 투영(projection)
+- 이때 **3D 합성곱**을 사용하여 **영상 생성에 유용하면서도 Wan 2.2가 처리할 수 있는 채널 크기의 표현으로 변환**(CNN의 feature extractor 역할)
+
+## 5. Wan2.2가 영상을 생성
+- 영상 생성 모델은 G-buffer와 글 설명을 참고하면서, 잡음에서 출발한 잠재값을 여러 단계에 걸쳐 **조건에 맞는 영상 표현으로 바꿔줌**
+- **Flow Matching**이라는 학습 방식을 사용
+
+## 6. 결과 영상
+
+| 은남2길 · 깊이 표시 A (왼쪽 원본 · 오른쪽 NeuralSRender) |
+| :---: |
+| ![은남2길 깊이 A 미리보기](./이미지/2026-12-02/NeuralSRender_은남2길_깊이A_preview.gif) |
+| [영상 보기](https://github.com/user-attachments/assets/aada12bb-3860-48aa-8409-dc2604d650be) |
+| 연동9길 · 깊이 표시 A (왼쪽 원본 · 오른쪽 NeuralSRender) |
+| ![연동9길 깊이 A 미리보기](./이미지/2026-12-02/NeuralSRender_연동9길_깊이A_preview.gif) |
+| [영상 보기](https://github.com/user-attachments/assets/1ab45a2d-37c0-4754-969c-5458d96b7cd4) |
+
+## 7. 또 다른 논문(MatrixGame, RTX 5090에서 실시간 생성 가능)
+- 깃허브: https://github.com/SkyworkAI/Matrix-Game/tree/main/Matrix-Game-4
+- 논문: https://arxiv.org/pdf/2610.27999
+
+| 은남2길 골목 (왼쪽 원본 · 오른쪽 Matrix-Game 4.0) |
+| :---: |
+| ![은남2길 미리보기](./이미지/2026-12-02/MatrixGame4_R2_은남2길_윤곽선있음_preview.gif) |
+| [영상 보기](https://github.com/user-attachments/assets/44a77fe4-9a8e-4d8b-a1e1-a45696126d65) |
+| 연동9길 내리막 (왼쪽 원본 · 오른쪽 Matrix-Game 4.0) |
+| ![연동9길 미리보기](./이미지/2026-12-02/MatrixGame4_R3_연동9길_윤곽선있음_preview.gif) |
+| [영상 보기](https://github.com/user-attachments/assets/d5a1b50e-8e5f-463d-b64f-88fd52c3cb75) |
