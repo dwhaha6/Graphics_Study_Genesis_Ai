@@ -127,7 +127,6 @@ figure.mfig figcaption{font-size:11.5px;color:#8a929b;margin-top:3px}
 .thumb img{width:100%;display:block}
 .thumb .cap{font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.4}
 </style>
-<style>#notes,#tnote{display:none!important}</style>
 </head>
 <body>
 <header>
@@ -870,6 +869,186 @@ figure.mfig figcaption{font-size:11.5px;color:#8a929b;margin-top:3px}
     </div>
   </div>
   <div class="src">출처: 논문 2.3.4~2.3.5절 표 2-7 · 영상은 같은 주행을 다시 실행해 촬영(위치가 논문 주행과 일치)</div>
+  
+</section>
+
+<!-- ============ 16. MLP 입력 점검 (최주엽 1994 방식) ============ -->
+<section class="slide" data-topic="3">
+  <div class="kicker">D5 · MLP 점검 (최주엽 1994 방식)</div>
+  <h2>MLP 입력 점검: 입력끼리 겹치고, PID의 적분 상태는 현재 입력에 없음</h2>
+  <p class="lead">교수님 박사학위 논문(1994)의 순서대로 확인: ① 입출력 데이터로 필요한 입력과 과거 값 개수를 정하고, ② 선형 부분 + 작은 은닉층으로 학습한 뒤, ③ 쓰이지 않는 연결을 지움.</p>
+  <div class="row" style="align-items:flex-start">
+    <figure class="mfig" style="width:735px;margin:0">
+      <img src="fig/choi_input.png" alt="입력끼리의 중복과 보정량에 필요한 과거 값" style="width:100%;display:block">
+      <figcaption>그림: MATLAB으로 그림 · 학습 주행 11개(5,346프레임)의 입력과 보정량, 최소제곱(선형)</figcaption>
+    </figure>
+    <div class="col" style="width:440px">
+      <div class="panel" style="font-size:14px;line-height:1.55;word-break:keep-all">
+        <b>논문의 방법</b> (Choi, 1994)<br>
+        · 2.4절 MIMO 구조 결정: 과거 입력·출력을 한 줄씩 쌓다가 <b>독립인 줄 수(랭크)</b>가 더 늘지 않으면 멈춤 → 차수, 출력마다 필요한 과거 값 개수<br>
+        · 2.3절 식 (7): $Y = A\,U + C\tanh(B\,U)$ (선형 부분 + 은닉층 1개)<br>
+        · 4.1.D절: 작은 가중치와 기여 없는 뉴런 제거<br>
+        · 4.2절: 동작점마다 설계한 선형 제어기를 <b>역할 모델</b>로 MLP 학습 = 이 연구의 설계 PID → MLP
+      </div>
+      <div class="panel read" style="font-size:14px;line-height:1.55;word-break:keep-all">
+        <b>(a)</b> 14개 중 6개는 R² ≥ 0.95: Blender 스로틀 ≈ 종방향 속도(상관 0.994), 횡방향 속도·요 레이트·목표 곡률·직전 조향은 곡률 하나를 달리 잰 값<br>
+        <b>(b)</b> 현재 입력만으로는 스로틀 보정의 <b>23 %</b>를 못 맞춤 → 한 스텝 전 입력과 보정량을 넣으면 <b>0.04 %</b>(조향 5.7 → 1.4 %)
+      </div>
+    </div>
+  </div>
+  <div class="src">출처: J.-Y. Choi, “Nonlinear System Identification and Control Using a Neural Network Approach,” Ph.D. dissertation, Virginia Polytechnic Institute and State University, 1994 (2.3·2.4·4.1.D·4.2절) · 적용은 논문 본문에 없는 추가 실험</div>
+  
+</section>
+
+<!-- ============ 17. MLP 축소 결과 (최주엽 1994 방식) ============ -->
+<section class="slide" data-topic="3">
+  <div class="kicker">D5 · MLP 축소 결과</div>
+  <h2>축소 결과: 한 스텝 전 값을 넣으면 81개로 충분, 평가 주행 2는 여전히 실패</h2>
+  <p class="lead">같은 학습 데이터(5,346프레임)로 논문 순서대로 학습: 입력 고르기(하나씩 빼 보며 검증 오차 5 % 이내) → 선형 부분 최소제곱 → tanh 뉴런 3개씩 추가 → 가지치기. 13개 주행은 같은 설정으로 다시 달림.</p>
+  <div class="panel" style="width:1190px;padding:6px 12px">
+    <table class="eqtable" style="width:100%;font-size:13.5px;text-align:center">
+      <tr style="border-bottom:1px solid var(--line)"><td style="text-align:left">구성</td><td>입력</td><td>은닉층</td><td>파라미터</td><td>검증 오차</td><td>학습 11개 위치 (m)</td><td>평가 주행 1 (m)</td><td>평가 주행 2 (m)</td></tr>
+      <tr><td style="text-align:left">설계 PID (구간별 $M_s$)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>0.006 / 0.042</td><td>0.013 / 0.089</td><td>0.040 / 0.212</td></tr>
+      <tr><td style="text-align:left">기존 MLP</td><td>현재 14</td><td>128·128·64</td><td>26,818</td><td>0.033</td><td>0.008 / 0.058</td><td class="c-r">0.147 / 0.910</td><td class="c-r">0.600 / 4.839</td></tr>
+      <tr><td style="text-align:left">논문식, 현재 값만</td><td>현재 14</td><td>12</td><td>234</td><td>0.040</td><td class="c-r">0.137 / 0.999</td><td class="c-r">0.565 / 4.813</td><td class="c-r">1.700 / 6.009</td></tr>
+      <tr><td style="text-align:left">논문식, 한 스텝 전 값 모두</td><td>현재 14 + 전 16</td><td>6</td><td>260</td><td>0.005</td><td>0.007 / 0.052</td><td>0.015 / 0.122</td><td class="c-r">0.516 / 2.791</td></tr>
+      <tr style="background:var(--blue-s);font-weight:700"><td style="text-align:left">논문식, 입력 고름</td><td>현재 7 + 전 7</td><td>3</td><td>81</td><td>0.006</td><td>0.008 / 0.061</td><td>0.010 / 0.089</td><td class="c-r">0.686 / 3.097</td></tr>
+      <tr><td style="text-align:left">논문식, 입력 고름 + 속도·$M_s$</td><td>현재 9 + 전 7</td><td>3</td><td>91</td><td>0.006</td><td>0.009 / 0.058</td><td>0.018 / 0.135</td><td class="c-r">0.534 / 2.394</td></tr>
+    </table>
+    <div class="mut" style="font-size:11.5px;margin-top:2px">위치 오차 평균 / 최대(학습 11개는 주행별 최대의 평균) · 검증 오차: 출력 표준편차로 나눈 평균 제곱 오차(같은 10 % 분할) · 기존 MLP는 다시 주행한 값(표 2-7과 조금 다름)</div>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <figure class="mfig" style="width:330px">
+<svg class="mlpsvg" viewBox="30 0 480 406" width="100%" role="img" aria-label="줄인 망: 입력 14개, tanh 은닉 뉴런 3개, 입력에서 출력으로 바로 가는 선형 연결, 출력 2개" style="font-family:'Noto Sans KR',sans-serif;display:block">
+<line x1="200" y1="36" x2="455" y2="169" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="36" x2="455" y2="233" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="58" x2="455" y2="169" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="58" x2="455" y2="233" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="80" x2="455" y2="169" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="80" x2="455" y2="233" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="102" x2="455" y2="169" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="102" x2="455" y2="233" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="124" x2="455" y2="169" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="124" x2="455" y2="233" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="146" x2="455" y2="169" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="146" x2="455" y2="233" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="168" x2="455" y2="169" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="168" x2="455" y2="233" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="212" x2="455" y2="169" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="212" x2="455" y2="233" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="234" x2="455" y2="169" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="234" x2="455" y2="233" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="256" x2="455" y2="169" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="256" x2="455" y2="233" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="278" x2="455" y2="169" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="278" x2="455" y2="233" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="300" x2="455" y2="169" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="300" x2="455" y2="233" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="344" x2="455" y2="169" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="344" x2="455" y2="233" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="366" x2="455" y2="169" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="366" x2="455" y2="233" style="stroke:#1f6feb;stroke-width:0.7;opacity:.22"/>
+<line x1="200" y1="36" x2="345" y2="131" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="36" x2="345" y2="201" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="36" x2="345" y2="271" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="58" x2="345" y2="131" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="58" x2="345" y2="201" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="58" x2="345" y2="271" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="80" x2="345" y2="131" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="80" x2="345" y2="201" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="80" x2="345" y2="271" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="102" x2="345" y2="131" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="102" x2="345" y2="201" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="102" x2="345" y2="271" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="124" x2="345" y2="131" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="124" x2="345" y2="201" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="124" x2="345" y2="271" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="146" x2="345" y2="131" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="146" x2="345" y2="201" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="146" x2="345" y2="271" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="168" x2="345" y2="131" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="168" x2="345" y2="201" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="168" x2="345" y2="271" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="212" x2="345" y2="131" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="212" x2="345" y2="201" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="212" x2="345" y2="271" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="234" x2="345" y2="131" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="234" x2="345" y2="201" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="234" x2="345" y2="271" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="256" x2="345" y2="131" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="256" x2="345" y2="201" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="256" x2="345" y2="271" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="278" x2="345" y2="131" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="278" x2="345" y2="201" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="278" x2="345" y2="271" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="300" x2="345" y2="131" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="300" x2="345" y2="201" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="300" x2="345" y2="271" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="344" x2="345" y2="131" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="344" x2="345" y2="201" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="344" x2="345" y2="271" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="366" x2="345" y2="131" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="366" x2="345" y2="201" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="200" y1="366" x2="345" y2="271" style="stroke:#b8c0ca;stroke-width:0.7;opacity:.85"/>
+<line x1="345" y1="131" x2="455" y2="169" style="stroke:#b8c0ca;stroke-width:0.9"/>
+<line x1="345" y1="131" x2="455" y2="233" style="stroke:#b8c0ca;stroke-width:0.9"/>
+<line x1="345" y1="201" x2="455" y2="169" style="stroke:#b8c0ca;stroke-width:0.9"/>
+<line x1="345" y1="201" x2="455" y2="233" style="stroke:#b8c0ca;stroke-width:0.9"/>
+<line x1="345" y1="271" x2="455" y2="169" style="stroke:#b8c0ca;stroke-width:0.9"/>
+<line x1="345" y1="271" x2="455" y2="233" style="stroke:#b8c0ca;stroke-width:0.9"/>
+<text x="208" y="18" font-size="13" font-weight="700" text-anchor="end" style="fill:#5c6670">현재 값</text>
+<text x="208" y="194" font-size="13" font-weight="700" text-anchor="end" style="fill:#5c6670">한 스텝 전 값</text>
+<text x="208" y="326" font-size="13" font-weight="700" text-anchor="end" style="fill:#5c6670">한 스텝 전 보정량</text>
+<circle cx="200" cy="36" r="7" style="fill:#1f6feb;stroke:#fff;stroke-width:1.5"/>
+<text x="187" y="41" font-size="14.5" text-anchor="end" style="fill:#1f2328">횡방향 속도</text>
+<circle cx="200" cy="58" r="7" style="fill:#1f6feb;stroke:#fff;stroke-width:1.5"/>
+<text x="187" y="63" font-size="14.5" text-anchor="end" style="fill:#1f2328">요 레이트</text>
+<circle cx="200" cy="80" r="7" style="fill:#c92a2a;stroke:#fff;stroke-width:1.5"/>
+<text x="187" y="85" font-size="14.5" text-anchor="end" style="fill:#1f2328">방향 오차</text>
+<circle cx="200" cy="102" r="7" style="fill:#c92a2a;stroke:#fff;stroke-width:1.5"/>
+<text x="187" y="107" font-size="14.5" text-anchor="end" style="fill:#1f2328">횡오차</text>
+<circle cx="200" cy="124" r="7" style="fill:#c92a2a;stroke:#fff;stroke-width:1.5"/>
+<text x="187" y="129" font-size="14.5" text-anchor="end" style="fill:#1f2328">속도 오차</text>
+<circle cx="200" cy="146" r="7" style="fill:#2b8a3e;stroke:#fff;stroke-width:1.5"/>
+<text x="187" y="151" font-size="14.5" text-anchor="end" style="fill:#1f2328">5프레임 앞 목표 곡률</text>
+<circle cx="200" cy="168" r="7" style="fill:#868e96;stroke:#fff;stroke-width:1.5"/>
+<text x="187" y="173" font-size="14.5" text-anchor="end" style="fill:#1f2328">직전 조향</text>
+<circle cx="200" cy="212" r="7" style="fill:#1f6feb;stroke:#fff;stroke-width:1.5"/>
+<text x="187" y="217" font-size="14.5" text-anchor="end" style="fill:#1f2328">요 레이트</text>
+<circle cx="200" cy="234" r="7" style="fill:#c92a2a;stroke:#fff;stroke-width:1.5"/>
+<text x="187" y="239" font-size="14.5" text-anchor="end" style="fill:#1f2328">방향 오차</text>
+<circle cx="200" cy="256" r="7" style="fill:#c92a2a;stroke:#fff;stroke-width:1.5"/>
+<text x="187" y="261" font-size="14.5" text-anchor="end" style="fill:#1f2328">속도 오차</text>
+<circle cx="200" cy="278" r="7" style="fill:#2b8a3e;stroke:#fff;stroke-width:1.5"/>
+<text x="187" y="283" font-size="14.5" text-anchor="end" style="fill:#1f2328">5프레임 앞 목표 곡률</text>
+<circle cx="200" cy="300" r="7" style="fill:#868e96;stroke:#fff;stroke-width:1.5"/>
+<text x="187" y="305" font-size="14.5" text-anchor="end" style="fill:#1f2328">직전 조향</text>
+<circle cx="200" cy="344" r="7" style="fill:#e8590c;stroke:#fff;stroke-width:1.5"/>
+<text x="187" y="349" font-size="14.5" text-anchor="end" style="fill:#1f2328">조향 보정</text>
+<circle cx="200" cy="366" r="7" style="fill:#e8590c;stroke:#fff;stroke-width:1.5"/>
+<text x="187" y="371" font-size="14.5" text-anchor="end" style="fill:#1f2328">스로틀 보정</text>
+<text x="345" y="93" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1f2328">은닉층</text>
+<text x="345" y="111" font-size="13" text-anchor="middle" style="fill:#5c6670">3개 · tanh</text>
+<circle cx="345" cy="131" r="12" style="fill:#e7f0fe;stroke:#1f6feb;stroke-width:1.8"/>
+<circle cx="345" cy="201" r="12" style="fill:#e7f0fe;stroke:#1f6feb;stroke-width:1.8"/>
+<circle cx="345" cy="271" r="12" style="fill:#e7f0fe;stroke:#1f6feb;stroke-width:1.8"/>
+<text x="455" y="131" font-size="15" font-weight="700" text-anchor="middle" style="fill:#1f2328">출력층</text>
+<text x="455" y="149" font-size="13" text-anchor="middle" style="fill:#5c6670">2개 · 선형</text>
+<circle cx="455" cy="169" r="12" style="fill:#fdeee5;stroke:#e8590c;stroke-width:1.8"/>
+<circle cx="455" cy="233" r="12" style="fill:#fdeee5;stroke:#e8590c;stroke-width:1.8"/>
+<text x="473" y="175" font-size="18" style="fill:#e8590c">Δ<tspan font-style="italic" font-family="Cambria Math,Times New Roman,serif">δ</tspan></text>
+<text x="473" y="239" font-size="18" style="fill:#e8590c">Δ<tspan font-style="italic" font-family="Cambria Math,Times New Roman,serif">u</tspan><tspan font-size="11" dy="4">thr</tspan></text>
+<text x="342" y="396" font-size="13" text-anchor="middle" style="fill:#1f6feb">연한 파란 선: 입력 → 출력 직결(선형 부분 <tspan font-style="italic">A</tspan>)</text>
+</svg>
+      <figcaption>입력을 고른 망(81개): 현재 7개 + 한 스텝 전 5개 + 한 스텝 전 보정량 2개</figcaption>
+    </figure>
+    <div class="col" style="flex:1">
+      <div class="panel read" style="font-size:14px;line-height:1.55;word-break:keep-all"><b>현재 값만</b>(234개): 검증 오차는 기존과 비슷해도 주행이 무너짐 → 적분 상태를 볼 수 없어서, 기존 MLP는 큰 망으로 상태를 외워 맞춘 것</div>
+      <div class="panel read" style="font-size:14px;line-height:1.55;word-break:keep-all"><b>한 스텝 전 값</b>(81개, 1/330): 학습 주행은 기존과 비슷, 평가 주행 1은 <b>0.147 → 0.010 m</b>. 선형 부분의 스로틀 식이 속도형 PI가 됨: $\Delta u_k = 1.005\,\Delta u_{k-1} - 0.282\,e_{v,k} + 0.256\,e_{v,k-1}$ → $k_p\approx0.256,\ k_i\approx1.30$ (학습 데이터의 설계값 평균 0.252, 1.43)</div>
+      <div class="panel read" style="font-size:14px;line-height:1.55;word-break:keep-all"><b>평가 주행 2</b>(학습 범위 밖 급커브)는 모든 MLP가 실패. 속도·$M_s$를 넣어도(91개) 0.534 / 2.394 m → 망 크기가 아니라 <b>학습 데이터 범위</b>의 문제</div>
+    </div>
+  </div>
+  <div class="src">출처: 방법은 J.-Y. Choi(1994) 2.3절 식 (7), 4.1.D절 · 설계 PID와 기존 MLP의 학습 데이터·평가 주행은 논문 2.3.4절 · 축소 실험은 논문 본문에 없는 추가 실험(Genesis 1.4.6, 같은 표)</div>
   
 </section>
 
