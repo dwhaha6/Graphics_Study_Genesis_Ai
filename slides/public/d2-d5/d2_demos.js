@@ -754,7 +754,7 @@ function go(i) {
   const dn = s.dataset.demo;
   if (dn && !(i in inst)) { try { inst[i] = DEMO[dn](s) || {}; } catch (e) { console.error(dn, e); inst[i] = {}; } }
   if (inst[i] && inst[i].show) inst[i].show();
-  const nt = s.querySelector('.note'); notes.innerHTML = `<div class="nslide">슬라이드 ${i} · 노트</div>` + (nt ? nt.innerHTML : ''); notes.scrollTop = 0;
+  if (notes) { const nt = s.querySelector('.note'); notes.innerHTML = `<div class="nslide">슬라이드 ${i} · 노트</div>` + (nt ? nt.innerHTML : ''); notes.scrollTop = 0; }
   document.getElementById('count').textContent = `${i} / ${slides.length - 1}`;
   const tp = +s.dataset.topic; tn.querySelectorAll('button').forEach((b, j) => { b.classList.toggle('on', j === tp); b.classList.toggle('done', j < tp); });
   history.replaceState(null, '', '#' + i);
@@ -762,8 +762,8 @@ function go(i) {
 document.getElementById('prev').onclick = () => go(cur - 1);
 document.getElementById('next').onclick = () => go(cur + 1);
 const tb = document.getElementById('tnote');
-const toggleNotes = () => { notes.classList.toggle('hide'); tb.classList.toggle('on', !notes.classList.contains('hide')); fit(); };
-tb.onclick = toggleNotes;
+const toggleNotes = () => { if (!notes || !tb) return; notes.classList.toggle('hide'); tb.classList.toggle('on', !notes.classList.contains('hide')); fit(); };
+if (tb) tb.onclick = toggleNotes;
 document.addEventListener('keydown', e => {
   if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
