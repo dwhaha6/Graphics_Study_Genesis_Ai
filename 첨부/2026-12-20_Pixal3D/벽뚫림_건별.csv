@@ -1,0 +1,337 @@
+﻿method,plan,building,source,arm,seed,measured_on,wall_leak_pct
+Pixal3D,cam_B01,B01,exact,D,0,초기 복셀,2.2708
+Pixal3D,cam_B01,B01,exact,D,0,최종 형상,1.7401
+Pixal3D,cam_B01,B01,exact,D,1,초기 복셀,1.732
+Pixal3D,cam_B01,B01,exact,D,1,최종 형상,1.703
+Pixal3D,cam_B01,B01,exact,E,0,초기 복셀,0.0685
+Pixal3D,cam_B01,B01,exact,E,0,최종 형상,0.6595
+Pixal3D,cam_B01,B01,exact,E,1,초기 복셀,0.0298
+Pixal3D,cam_B01,B01,exact,E,1,최종 형상,0.6081
+Pixal3D,cam_B01,B01,exact,F,0,초기 복셀,0.0
+Pixal3D,cam_B01,B01,exact,F,0,최종 형상,0.6328
+Pixal3D,cam_B01,B01,exact,F,1,초기 복셀,0.0837
+Pixal3D,cam_B01,B01,exact,F,1,최종 형상,0.6063
+Pixal3D,cam_B01,B01,exact,G,0,초기 복셀,0.3453
+Pixal3D,cam_B01,B01,exact,G,0,최종 형상,1.1665
+Pixal3D,cam_B01,B01,exact,G,1,초기 복셀,0.3197
+Pixal3D,cam_B01,B01,exact,G,1,최종 형상,0.8043
+Pixal3D,cam_B01,B01,exact,H,0,초기 복셀,0.0151
+Pixal3D,cam_B01,B01,exact,H,0,최종 형상,0.5992
+Pixal3D,cam_B01,B01,exact,H,1,초기 복셀,0.1077
+Pixal3D,cam_B01,B01,exact,H,1,최종 형상,0.4796
+Pixal3D,cam_B01,B01,exact,J,0,초기 복셀,0.0685
+Pixal3D,cam_B01,B01,exact,J,0,최종 형상,0.7323
+Pixal3D,cam_B01,B01,exact,J,1,초기 복셀,0.0298
+Pixal3D,cam_B01,B01,exact,J,1,최종 형상,0.7483
+Pixal3D,cam_B01,B01,exact,L,0,초기 복셀,2.2708
+Pixal3D,cam_B01,B01,exact,L,0,최종 형상,2.393
+Pixal3D,cam_B01,B01,exact,L,1,초기 복셀,1.732
+Pixal3D,cam_B01,B01,exact,L,1,최종 형상,1.729
+Pixal3D,cam_B01,B01,generated,D,0,초기 복셀,5.8589
+Pixal3D,cam_B01,B01,generated,D,0,최종 형상,5.1613
+Pixal3D,cam_B01,B01,generated,D,1,초기 복셀,3.4668
+Pixal3D,cam_B01,B01,generated,D,1,최종 형상,4.3996
+Pixal3D,cam_B01,B01,generated,E,0,초기 복셀,0.4921
+Pixal3D,cam_B01,B01,generated,E,0,최종 형상,1.6007
+Pixal3D,cam_B01,B01,generated,E,1,초기 복셀,0.4144
+Pixal3D,cam_B01,B01,generated,E,1,최종 형상,1.4936
+Pixal3D,cam_B01,B01,generated,F,0,초기 복셀,0.2899
+Pixal3D,cam_B01,B01,generated,F,0,최종 형상,1.3373
+Pixal3D,cam_B01,B01,generated,F,1,초기 복셀,0.5739
+Pixal3D,cam_B01,B01,generated,F,1,최종 형상,1.1755
+Pixal3D,cam_B01,B01,generated,G,0,초기 복셀,0.5997
+Pixal3D,cam_B01,B01,generated,G,0,최종 형상,1.6626
+Pixal3D,cam_B01,B01,generated,G,1,초기 복셀,0.9665
+Pixal3D,cam_B01,B01,generated,G,1,최종 형상,1.094
+Pixal3D,cam_B01,B01,generated,H,0,초기 복셀,1.8916
+Pixal3D,cam_B01,B01,generated,H,0,최종 형상,1.3781
+Pixal3D,cam_B01,B01,generated,H,1,초기 복셀,1.6841
+Pixal3D,cam_B01,B01,generated,H,1,최종 형상,1.5486
+Pixal3D,cam_B01,B01,generated,J,0,초기 복셀,0.4839
+Pixal3D,cam_B01,B01,generated,J,0,최종 형상,2.2105
+Pixal3D,cam_B01,B01,generated,J,1,초기 복셀,0.4144
+Pixal3D,cam_B01,B01,generated,J,1,최종 형상,1.5739
+Pixal3D,cam_B01,B01,generated,L,0,초기 복셀,5.8589
+Pixal3D,cam_B01,B01,generated,L,0,최종 형상,4.6289
+Pixal3D,cam_B01,B01,generated,L,1,초기 복셀,3.4668
+Pixal3D,cam_B01,B01,generated,L,1,최종 형상,2.9759
+Pixal3D,cam_B02,B02,exact,D,0,초기 복셀,2.7709
+Pixal3D,cam_B02,B02,exact,D,0,최종 형상,4.2085
+Pixal3D,cam_B02,B02,exact,D,1,초기 복셀,3.0593
+Pixal3D,cam_B02,B02,exact,D,1,최종 형상,2.7378
+Pixal3D,cam_B02,B02,exact,E,0,초기 복셀,0.3673
+Pixal3D,cam_B02,B02,exact,E,0,최종 형상,0.5489
+Pixal3D,cam_B02,B02,exact,E,1,초기 복셀,0.3407
+Pixal3D,cam_B02,B02,exact,E,1,최종 형상,0.6096
+Pixal3D,cam_B02,B02,exact,F,0,초기 복셀,0.2902
+Pixal3D,cam_B02,B02,exact,F,0,최종 형상,0.6379
+Pixal3D,cam_B02,B02,exact,F,1,초기 복셀,0.2896
+Pixal3D,cam_B02,B02,exact,F,1,최종 형상,0.6914
+Pixal3D,cam_B02,B02,exact,G,0,초기 복셀,1.0922
+Pixal3D,cam_B02,B02,exact,G,0,최종 형상,0.9828
+Pixal3D,cam_B02,B02,exact,G,1,초기 복셀,0.7303
+Pixal3D,cam_B02,B02,exact,G,1,최종 형상,1.0014
+Pixal3D,cam_B02,B02,exact,H,0,초기 복셀,5.6562
+Pixal3D,cam_B02,B02,exact,H,0,최종 형상,6.7196
+Pixal3D,cam_B02,B02,exact,H,1,초기 복셀,2.501
+Pixal3D,cam_B02,B02,exact,H,1,최종 형상,4.413
+Pixal3D,cam_B02,B02,exact,J,0,초기 복셀,0.3612
+Pixal3D,cam_B02,B02,exact,J,0,최종 형상,0.6093
+Pixal3D,cam_B02,B02,exact,J,1,초기 복셀,0.3407
+Pixal3D,cam_B02,B02,exact,J,1,최종 형상,0.5575
+Pixal3D,cam_B02,B02,exact,L,0,초기 복셀,2.7709
+Pixal3D,cam_B02,B02,exact,L,0,최종 형상,4.0924
+Pixal3D,cam_B02,B02,exact,L,1,초기 복셀,3.0593
+Pixal3D,cam_B02,B02,exact,L,1,최종 형상,3.0374
+Pixal3D,cam_B02,B02,generated,D,0,초기 복셀,5.43
+Pixal3D,cam_B02,B02,generated,D,0,최종 형상,4.0203
+Pixal3D,cam_B02,B02,generated,D,1,초기 복셀,3.8856
+Pixal3D,cam_B02,B02,generated,D,1,최종 형상,3.2412
+Pixal3D,cam_B02,B02,generated,E,0,초기 복셀,0.2979
+Pixal3D,cam_B02,B02,generated,E,0,최종 형상,0.6
+Pixal3D,cam_B02,B02,generated,E,1,초기 복셀,0.2174
+Pixal3D,cam_B02,B02,generated,E,1,최종 형상,0.5627
+Pixal3D,cam_B02,B02,generated,F,0,초기 복셀,0.5084
+Pixal3D,cam_B02,B02,generated,F,0,최종 형상,0.4923
+Pixal3D,cam_B02,B02,generated,F,1,초기 복셀,0.5242
+Pixal3D,cam_B02,B02,generated,F,1,최종 형상,0.6038
+Pixal3D,cam_B02,B02,generated,G,0,초기 복셀,1.3501
+Pixal3D,cam_B02,B02,generated,G,0,최종 형상,1.4468
+Pixal3D,cam_B02,B02,generated,G,1,초기 복셀,1.3507
+Pixal3D,cam_B02,B02,generated,G,1,최종 형상,1.1218
+Pixal3D,cam_B02,B02,generated,H,0,초기 복셀,4.9387
+Pixal3D,cam_B02,B02,generated,H,0,최종 형상,6.8319
+Pixal3D,cam_B02,B02,generated,H,1,초기 복셀,3.0639
+Pixal3D,cam_B02,B02,generated,H,1,최종 형상,5.3782
+Pixal3D,cam_B02,B02,generated,J,0,초기 복셀,0.2979
+Pixal3D,cam_B02,B02,generated,J,0,최종 형상,0.6312
+Pixal3D,cam_B02,B02,generated,J,1,초기 복셀,0.2174
+Pixal3D,cam_B02,B02,generated,J,1,최종 형상,0.7149
+Pixal3D,cam_B02,B02,generated,L,0,초기 복셀,5.43
+Pixal3D,cam_B02,B02,generated,L,0,최종 형상,4.3846
+Pixal3D,cam_B02,B02,generated,L,1,초기 복셀,3.8856
+Pixal3D,cam_B02,B02,generated,L,1,최종 형상,3.2969
+Pixal3D,cam_B03,B03,exact,D,0,초기 복셀,3.8585
+Pixal3D,cam_B03,B03,exact,D,0,최종 형상,6.7792
+Pixal3D,cam_B03,B03,exact,D,1,초기 복셀,3.914
+Pixal3D,cam_B03,B03,exact,D,1,최종 형상,9.031
+Pixal3D,cam_B03,B03,exact,E,0,초기 복셀,0.1106
+Pixal3D,cam_B03,B03,exact,E,0,최종 형상,0.7655
+Pixal3D,cam_B03,B03,exact,E,1,초기 복셀,0.1171
+Pixal3D,cam_B03,B03,exact,E,1,최종 형상,0.8021
+Pixal3D,cam_B03,B03,exact,F,0,초기 복셀,0.1708
+Pixal3D,cam_B03,B03,exact,F,0,최종 형상,0.8127
+Pixal3D,cam_B03,B03,exact,F,1,초기 복셀,0.3458
+Pixal3D,cam_B03,B03,exact,F,1,최종 형상,0.6166
+Pixal3D,cam_B03,B03,exact,G,0,초기 복셀,0.3046
+Pixal3D,cam_B03,B03,exact,G,0,최종 형상,0.3618
+Pixal3D,cam_B03,B03,exact,G,1,초기 복셀,0.4169
+Pixal3D,cam_B03,B03,exact,G,1,최종 형상,0.4616
+Pixal3D,cam_B03,B03,exact,H,0,초기 복셀,0.7858
+Pixal3D,cam_B03,B03,exact,H,0,최종 형상,1.1268
+Pixal3D,cam_B03,B03,exact,H,1,초기 복셀,0.8068
+Pixal3D,cam_B03,B03,exact,H,1,최종 형상,1.0661
+Pixal3D,cam_B03,B03,exact,J,0,초기 복셀,0.1856
+Pixal3D,cam_B03,B03,exact,J,0,최종 형상,0.8317
+Pixal3D,cam_B03,B03,exact,J,1,초기 복셀,0.1171
+Pixal3D,cam_B03,B03,exact,J,1,최종 형상,0.8192
+Pixal3D,cam_B03,B03,exact,L,0,초기 복셀,3.8585
+Pixal3D,cam_B03,B03,exact,L,0,최종 형상,6.1317
+Pixal3D,cam_B03,B03,exact,L,1,초기 복셀,3.914
+Pixal3D,cam_B03,B03,exact,L,1,최종 형상,9.066
+Pixal3D,cam_B03,B03,generated,D,0,초기 복셀,29.9077
+Pixal3D,cam_B03,B03,generated,D,0,최종 형상,38.9211
+Pixal3D,cam_B03,B03,generated,D,1,초기 복셀,4.334
+Pixal3D,cam_B03,B03,generated,D,1,최종 형상,7.048
+Pixal3D,cam_B03,B03,generated,E,0,초기 복셀,0.1565
+Pixal3D,cam_B03,B03,generated,E,0,최종 형상,0.9229
+Pixal3D,cam_B03,B03,generated,E,1,초기 복셀,0.151
+Pixal3D,cam_B03,B03,generated,E,1,최종 형상,0.7978
+Pixal3D,cam_B03,B03,generated,F,0,초기 복셀,0.3296
+Pixal3D,cam_B03,B03,generated,F,0,최종 형상,1.7416
+Pixal3D,cam_B03,B03,generated,F,1,초기 복셀,0.388
+Pixal3D,cam_B03,B03,generated,F,1,최종 형상,1.2151
+Pixal3D,cam_B03,B03,generated,G,0,초기 복셀,0.9122
+Pixal3D,cam_B03,B03,generated,G,0,최종 형상,0.5241
+Pixal3D,cam_B03,B03,generated,G,1,초기 복셀,0.8012
+Pixal3D,cam_B03,B03,generated,G,1,최종 형상,0.9403
+Pixal3D,cam_B03,B03,generated,H,0,초기 복셀,0.4175
+Pixal3D,cam_B03,B03,generated,H,0,최종 형상,0.5842
+Pixal3D,cam_B03,B03,generated,H,1,초기 복셀,0.4097
+Pixal3D,cam_B03,B03,generated,H,1,최종 형상,0.7215
+Pixal3D,cam_B03,B03,generated,J,0,초기 복셀,0.1369
+Pixal3D,cam_B03,B03,generated,J,0,최종 형상,0.7494
+Pixal3D,cam_B03,B03,generated,J,1,초기 복셀,0.151
+Pixal3D,cam_B03,B03,generated,J,1,최종 형상,1.5175
+Pixal3D,cam_B03,B03,generated,L,0,초기 복셀,29.9077
+Pixal3D,cam_B03,B03,generated,L,0,최종 형상,43.2837
+Pixal3D,cam_B03,B03,generated,L,1,초기 복셀,4.334
+Pixal3D,cam_B03,B03,generated,L,1,최종 형상,8.2797
+Pixal3D,cam_B04,B04,exact,D,0,초기 복셀,0.2077
+Pixal3D,cam_B04,B04,exact,D,0,최종 형상,0.6874
+Pixal3D,cam_B04,B04,exact,D,1,초기 복셀,0.2489
+Pixal3D,cam_B04,B04,exact,D,1,최종 형상,0.6943
+Pixal3D,cam_B04,B04,exact,E,0,초기 복셀,0.2947
+Pixal3D,cam_B04,B04,exact,E,0,최종 형상,0.7444
+Pixal3D,cam_B04,B04,exact,E,1,초기 복셀,0.2039
+Pixal3D,cam_B04,B04,exact,E,1,최종 형상,0.5482
+Pixal3D,cam_B04,B04,exact,F,0,초기 복셀,0.0353
+Pixal3D,cam_B04,B04,exact,F,0,최종 형상,1.0493
+Pixal3D,cam_B04,B04,exact,F,1,초기 복셀,0.3072
+Pixal3D,cam_B04,B04,exact,F,1,최종 형상,0.8562
+Pixal3D,cam_B04,B04,exact,G,0,초기 복셀,0.1463
+Pixal3D,cam_B04,B04,exact,G,0,최종 형상,0.5512
+Pixal3D,cam_B04,B04,exact,G,1,초기 복셀,0.2628
+Pixal3D,cam_B04,B04,exact,G,1,최종 형상,0.5928
+Pixal3D,cam_B04,B04,exact,H,0,초기 복셀,6.7776
+Pixal3D,cam_B04,B04,exact,H,0,최종 형상,9.9823
+Pixal3D,cam_B04,B04,exact,H,1,초기 복셀,7.8731
+Pixal3D,cam_B04,B04,exact,H,1,최종 형상,8.0464
+Pixal3D,cam_B04,B04,exact,J,0,초기 복셀,0.2947
+Pixal3D,cam_B04,B04,exact,J,0,최종 형상,0.9903
+Pixal3D,cam_B04,B04,exact,J,1,초기 복셀,0.1982
+Pixal3D,cam_B04,B04,exact,J,1,최종 형상,0.928
+Pixal3D,cam_B04,B04,exact,L,0,초기 복셀,0.2077
+Pixal3D,cam_B04,B04,exact,L,0,최종 형상,0.4986
+Pixal3D,cam_B04,B04,exact,L,1,초기 복셀,0.2489
+Pixal3D,cam_B04,B04,exact,L,1,최종 형상,1.1942
+Pixal3D,cam_B04,B04,generated,D,0,초기 복셀,0.8764
+Pixal3D,cam_B04,B04,generated,D,0,최종 형상,0.9677
+Pixal3D,cam_B04,B04,generated,D,1,초기 복셀,0.6285
+Pixal3D,cam_B04,B04,generated,D,1,최종 형상,1.0595
+Pixal3D,cam_B04,B04,generated,E,0,초기 복셀,0.3771
+Pixal3D,cam_B04,B04,generated,E,0,최종 형상,0.609
+Pixal3D,cam_B04,B04,generated,E,1,초기 복셀,0.4159
+Pixal3D,cam_B04,B04,generated,E,1,최종 형상,0.6952
+Pixal3D,cam_B04,B04,generated,F,0,초기 복셀,0.4665
+Pixal3D,cam_B04,B04,generated,F,0,최종 형상,0.9661
+Pixal3D,cam_B04,B04,generated,F,1,초기 복셀,0.6103
+Pixal3D,cam_B04,B04,generated,F,1,최종 형상,0.8084
+Pixal3D,cam_B04,B04,generated,G,0,초기 복셀,0.6514
+Pixal3D,cam_B04,B04,generated,G,0,최종 형상,0.787
+Pixal3D,cam_B04,B04,generated,G,1,초기 복셀,0.6084
+Pixal3D,cam_B04,B04,generated,G,1,최종 형상,0.7707
+Pixal3D,cam_B04,B04,generated,H,0,초기 복셀,0.183
+Pixal3D,cam_B04,B04,generated,H,0,최종 형상,0.669
+Pixal3D,cam_B04,B04,generated,H,1,초기 복셀,0.1729
+Pixal3D,cam_B04,B04,generated,H,1,최종 형상,0.478
+Pixal3D,cam_B04,B04,generated,J,0,초기 복셀,0.3536
+Pixal3D,cam_B04,B04,generated,J,0,최종 형상,0.6532
+Pixal3D,cam_B04,B04,generated,J,1,초기 복셀,0.4159
+Pixal3D,cam_B04,B04,generated,J,1,최종 형상,0.657
+Pixal3D,cam_B04,B04,generated,L,0,초기 복셀,0.8764
+Pixal3D,cam_B04,B04,generated,L,0,최종 형상,0.9333
+Pixal3D,cam_B04,B04,generated,L,1,초기 복셀,0.6285
+Pixal3D,cam_B04,B04,generated,L,1,최종 형상,0.9014
+Pixal3D,el0_B01,B01,exact,E,0,초기 복셀,0.0
+Pixal3D,el0_B01,B01,exact,E,0,최종 형상,0.4842
+Pixal3D,re_B01,B01,exact,E,0,초기 복셀,0.0685
+Pixal3D,re_B01,B01,exact,E,0,최종 형상,0.6677
+Pixal3D,re_B01,B01,generated,E,0,초기 복셀,0.4921
+Pixal3D,re_B01,B01,generated,E,0,최종 형상,1.6007
+Pixal3D,re_B02,B02,exact,E,0,초기 복셀,0.3673
+Pixal3D,re_B02,B02,exact,E,0,최종 형상,0.4723
+Pixal3D,re_B02,B02,generated,E,0,초기 복셀,0.2979
+Pixal3D,re_B02,B02,generated,E,0,최종 형상,0.6
+Pixal3D,re_B03,B03,exact,E,0,초기 복셀,0.1106
+Pixal3D,re_B03,B03,exact,E,0,최종 형상,0.7655
+Pixal3D,re_B03,B03,generated,E,0,초기 복셀,0.1565
+Pixal3D,re_B03,B03,generated,E,0,최종 형상,0.9229
+Pixal3D,re_B04,B04,exact,E,0,초기 복셀,0.2947
+Pixal3D,re_B04,B04,exact,E,0,최종 형상,0.7444
+Pixal3D,re_B04,B04,generated,E,0,초기 복셀,0.3771
+Pixal3D,re_B04,B04,generated,E,0,최종 형상,0.609
+TRELLIS.2,,B01,generated,모두 한 장,0,최종 형상,1.6297
+TRELLIS.2,,B01,generated,모두 한 장,1,최종 형상,0.8642
+TRELLIS.2,,B01,generated,모두 한 장,2,최종 형상,0.7509
+TRELLIS.2,,B01,generated,모두 한 장,3,최종 형상,1.0109
+TRELLIS.2,,B01,generated,모두 한 장,4,최종 형상,0.8554
+TRELLIS.2,,B01,generated,모두 한 장,5,최종 형상,10.4704
+TRELLIS.2,,B01,generated,모두 한 장,6,최종 형상,4.1299
+TRELLIS.2,,B01,generated,모두 한 장,7,최종 형상,0.6497
+TRELLIS.2,,B01,generated,네 장,0,최종 형상,13.1064
+TRELLIS.2,,B01,generated,네 장,1,최종 형상,21.9186
+TRELLIS.2,,B01,generated,네 장,2,최종 형상,4.9491
+TRELLIS.2,,B01,generated,네 장,3,최종 형상,4.0347
+TRELLIS.2,,B01,generated,네 장,4,최종 형상,8.6195
+TRELLIS.2,,B01,generated,네 장,5,최종 형상,5.6281
+TRELLIS.2,,B01,generated,네 장,6,최종 형상,23.5302
+TRELLIS.2,,B01,generated,네 장,7,최종 형상,4.0449
+TRELLIS.2,,B01,generated,초기만 한 장,0,최종 형상,0.4344
+TRELLIS.2,,B01,generated,초기만 한 장,1,최종 형상,0.5101
+TRELLIS.2,,B01,generated,초기만 한 장,2,최종 형상,0.0805
+TRELLIS.2,,B01,generated,초기만 한 장,3,최종 형상,0.3492
+TRELLIS.2,,B01,generated,초기만 한 장,4,최종 형상,0.3276
+TRELLIS.2,,B01,generated,초기만 한 장,5,최종 형상,9.5549
+TRELLIS.2,,B01,generated,초기만 한 장,6,최종 형상,2.344
+TRELLIS.2,,B01,generated,초기만 한 장,7,최종 형상,1.3333
+TRELLIS.2,,B02,generated,모두 한 장,0,최종 형상,0.0069
+TRELLIS.2,,B02,generated,모두 한 장,1,최종 형상,0.3105
+TRELLIS.2,,B02,generated,모두 한 장,2,최종 형상,0.2785
+TRELLIS.2,,B02,generated,모두 한 장,3,최종 형상,0.0537
+TRELLIS.2,,B02,generated,모두 한 장,4,최종 형상,0.7258
+TRELLIS.2,,B02,generated,모두 한 장,5,최종 형상,0.5936
+TRELLIS.2,,B02,generated,모두 한 장,6,최종 형상,0.0991
+TRELLIS.2,,B02,generated,모두 한 장,7,최종 형상,0.3536
+TRELLIS.2,,B02,generated,네 장,0,최종 형상,0.1048
+TRELLIS.2,,B02,generated,네 장,1,최종 형상,0.1209
+TRELLIS.2,,B02,generated,네 장,2,최종 형상,0.2282
+TRELLIS.2,,B02,generated,네 장,3,최종 형상,1.7627
+TRELLIS.2,,B02,generated,네 장,4,최종 형상,4.8231
+TRELLIS.2,,B02,generated,네 장,5,최종 형상,0.1399
+TRELLIS.2,,B02,generated,네 장,6,최종 형상,1.3416
+TRELLIS.2,,B02,generated,네 장,7,최종 형상,0.2084
+TRELLIS.2,,B02,generated,초기만 한 장,0,최종 형상,0.115
+TRELLIS.2,,B02,generated,초기만 한 장,1,최종 형상,0.1381
+TRELLIS.2,,B02,generated,초기만 한 장,2,최종 형상,0.1442
+TRELLIS.2,,B02,generated,초기만 한 장,3,최종 형상,0.0342
+TRELLIS.2,,B02,generated,초기만 한 장,4,최종 형상,0.8051
+TRELLIS.2,,B02,generated,초기만 한 장,5,최종 형상,0.4117
+TRELLIS.2,,B02,generated,초기만 한 장,6,최종 형상,0.0922
+TRELLIS.2,,B02,generated,초기만 한 장,7,최종 형상,0.3035
+TRELLIS.2,,B03,generated,모두 한 장,0,최종 형상,0.0951
+TRELLIS.2,,B03,generated,모두 한 장,1,최종 형상,0.2788
+TRELLIS.2,,B03,generated,모두 한 장,2,최종 형상,0.1085
+TRELLIS.2,,B03,generated,모두 한 장,3,최종 형상,0.0715
+TRELLIS.2,,B03,generated,모두 한 장,4,최종 형상,0.0338
+TRELLIS.2,,B03,generated,모두 한 장,5,최종 형상,1.8765
+TRELLIS.2,,B03,generated,모두 한 장,6,최종 형상,0.0153
+TRELLIS.2,,B03,generated,모두 한 장,7,최종 형상,0.001
+TRELLIS.2,,B03,generated,네 장,0,최종 형상,0.621
+TRELLIS.2,,B03,generated,네 장,1,최종 형상,1.9085
+TRELLIS.2,,B03,generated,네 장,2,최종 형상,18.04
+TRELLIS.2,,B03,generated,네 장,3,최종 형상,0.0299
+TRELLIS.2,,B03,generated,네 장,4,최종 형상,0.1879
+TRELLIS.2,,B03,generated,네 장,5,최종 형상,11.3432
+TRELLIS.2,,B03,generated,네 장,6,최종 형상,0.147
+TRELLIS.2,,B03,generated,네 장,7,최종 형상,2.1284
+TRELLIS.2,,B03,generated,초기만 한 장,0,최종 형상,0.0347
+TRELLIS.2,,B03,generated,초기만 한 장,1,최종 형상,0.0234
+TRELLIS.2,,B03,generated,초기만 한 장,2,최종 형상,0.0337
+TRELLIS.2,,B03,generated,초기만 한 장,3,최종 형상,0.1969
+TRELLIS.2,,B03,generated,초기만 한 장,4,최종 형상,0.1602
+TRELLIS.2,,B03,generated,초기만 한 장,5,최종 형상,0.3279
+TRELLIS.2,,B03,generated,초기만 한 장,6,최종 형상,0.1159
+TRELLIS.2,,B03,generated,초기만 한 장,7,최종 형상,0.0494
+TRELLIS.2,,B04,generated,모두 한 장,1,최종 형상,0.0293
+TRELLIS.2,,B04,generated,모두 한 장,3,최종 형상,0.0777
+TRELLIS.2,,B04,generated,모두 한 장,4,최종 형상,0.0711
+TRELLIS.2,,B04,generated,모두 한 장,5,최종 형상,0.0469
+TRELLIS.2,,B04,generated,모두 한 장,6,최종 형상,0.1053
+TRELLIS.2,,B04,generated,모두 한 장,7,최종 형상,0.5824
+TRELLIS.2,,B04,generated,네 장,0,최종 형상,25.5806
+TRELLIS.2,,B04,generated,네 장,1,최종 형상,0.2345
+TRELLIS.2,,B04,generated,네 장,2,최종 형상,0.584
+TRELLIS.2,,B04,generated,네 장,3,최종 형상,1.0419
+TRELLIS.2,,B04,generated,네 장,4,최종 형상,0.0777
+TRELLIS.2,,B04,generated,네 장,5,최종 형상,0.2103
+TRELLIS.2,,B04,generated,네 장,6,최종 형상,0.3138
+TRELLIS.2,,B04,generated,네 장,7,최종 형상,0.4203
+TRELLIS.2,,B04,generated,초기만 한 장,0,최종 형상,0.7094
+TRELLIS.2,,B04,generated,초기만 한 장,1,최종 형상,0.0296
+TRELLIS.2,,B04,generated,초기만 한 장,2,최종 형상,0.118
+TRELLIS.2,,B04,generated,초기만 한 장,3,최종 형상,0.1157
+TRELLIS.2,,B04,generated,초기만 한 장,4,최종 형상,0.0744
+TRELLIS.2,,B04,generated,초기만 한 장,5,최종 형상,0.1017
+TRELLIS.2,,B04,generated,초기만 한 장,6,최종 형상,0.391
+TRELLIS.2,,B04,generated,초기만 한 장,7,최종 형상,14.6241

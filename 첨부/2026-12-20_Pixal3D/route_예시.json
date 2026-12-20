@@ -1,0 +1,8 @@
+{
+  "arm": "E",
+  "stage_counts": "444",
+  "scheduled_steps": [],
+  "fixed_to_first_in_ss": null,
+  "grid": 32,
+  "only_ss": false
+}

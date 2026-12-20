@@ -1,0 +1,29 @@
+{
+  "code": "f7cf38429b0bd264f1995f0f8743a88b1c728b94",
+  "source_files": {
+    "inference_mv.py": "9fbf73b8994ddc93ef94b8fd46c47a3e8c1d561b95c86be893ad920d0b8b5551",
+    "pixal3d/pipelines/pixal3d_mv_image_to_3d.py": "d3d20f9c6f9d56a8c1502cd4a113a04d6c03c10020951078729ec7ec71b870e5",
+    "pixal3d/pipelines/pixal3d_image_to_3d.py": "dce5f983c1bcfaa7074a635ccbd18e9142530dcff5e720be080123e5eca9e840",
+    "pixal3d/trainers/flow_matching/mixins/image_conditioned_proj.py": "72da550bd45e98cce85e4ada23ae43a7dedfa58325c7720a8b5d9ad09a1346e5"
+  },
+  "config": "pipeline_mv.json",
+  "weights": "local headers and sizes checked",
+  "inference": "not run",
+  "local_files": {
+    "ckpts/ss_dec_conv3d_16l8_fp16.json": 245,
+    "ckpts/ss_dec_conv3d_16l8_fp16.safetensors": 147591972,
+    "ckpts/ss_flow_img_dit_1_3B_64_bf16_mv.json": 503,
+    "ckpts/ss_flow_img_dit_1_3B_64_bf16_mv.safetensors": 5359822584,
+    "ckpts/shape_dec_next_dc_f16c32_fp16.json": 678,
+    "ckpts/shape_dec_next_dc_f16c32_fp16.safetensors": 948490494,
+    "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16_mv.json": 535,
+    "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16_mv.safetensors": 5546764048,
+    "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16_mv.json": 535,
+    "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16_mv.safetensors": 5546764048,
+    "ckpts/tex_dec_next_dc_f16c32_fp16.json": 705,
+    "ckpts/tex_dec_next_dc_f16c32_fp16.safetensors": 948458812,
+    "ckpts/slat_flow_imgshape2tex_dit_1_3B_1024_bf16_mv.json": 535,
+    "ckpts/slat_flow_imgshape2tex_dit_1_3B_1024_bf16_mv.safetensors": 5546960656
+  },
+  "config_sha256": "3bd8f005301423604aafbfab126639c675d7dc6968b8113271433f6593901715"
+}
