@@ -1,0 +1,19 @@
+{
+  "diagnostic_only": true,
+  "top_development_baseline": "geometry",
+  "headroom_pp": 4.817835052448629,
+  "delta_pp": {
+    "coarse": -1.0776038454597057,
+    "drop": -1.5426934664079681,
+    "fast": -3.1332691568116076,
+    "geometry": 0.0,
+    "iou": -7.0457533882989125,
+    "keep": -12.96384945703609,
+    "oracle": 4.817835052448629,
+    "repair": -5.598685008918295,
+    "threshold": -1.5547798405735875
+  },
+  "clean_vs_keep_pp": 5.302408397428934,
+  "gap_vs_baseline_pp": 0.11309864625029231,
+  "decision": "stop_scaling_review_evidence"
+}

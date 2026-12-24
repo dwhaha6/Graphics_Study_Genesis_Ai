@@ -1,0 +1,30 @@
+{
+  "preview_loss": {
+    "keep": 0.020441563181308908,
+    "repair": 0.023724447605958026,
+    "drop": 0.020917589839299908
+  },
+  "iou_loss": {
+    "keep": 0.1870599911023546,
+    "repair": 0.17152206158307184,
+    "drop": 0.16034073911938027
+  },
+  "grid": 64,
+  "ss_loss": {
+    "keep": 0.0004415619829311836,
+    "repair": 1.4025802436441848e-06,
+    "drop": 5.579960695939883e-06
+  },
+  "actions": {
+    "threshold": "repair",
+    "geometry": "repair",
+    "fast": "keep",
+    "iou": "drop",
+    "coarse": "keep"
+  },
+  "executed": [
+    "keep",
+    "repair",
+    "drop"
+  ]
+}
