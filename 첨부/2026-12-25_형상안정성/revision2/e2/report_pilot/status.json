@@ -1,0 +1,11 @@
+{
+  "exp": "e2",
+  "state": "complete",
+  "planned_groups": 2,
+  "complete_groups": 2,
+  "scored": 14,
+  "missing": 0,
+  "comparisons": 10,
+  "mean_rule": "complete groups only, seeds then equal buildings; blank means undefined",
+  "pair_rule": "right minus left; best reference by F25, separate for soft25"
+}
